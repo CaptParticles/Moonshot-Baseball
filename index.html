@@ -1485,7 +1485,8 @@ function bindInput(canvas) {
     if (e.pointerType === 'mouse') { const p = pointerToZone(e.clientX, e.clientY); if (!p) return; if (userBats()) clampPt(pci, p); }
     else if (touchAnchor && userBats()) { const k = 7 / canvas.clientHeight; clampPt(pci, { x: touchAnchor.px + (e.clientX - touchAnchor.x) * k, y: touchAnchor.py - (e.clientY - touchAnchor.y) * k }); }
   });
-  window.addEventListener('pointerup', () => (touchAnchor = null));
+  window.addEventListener('pointerup', () => { if (touchAnchor && userBats()) swing(false); touchAnchor = null; });
+  window.addEventListener('pointercancel', () => (touchAnchor = null));
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('keydown', (e) => {
     if (!G || phase === 'menu') return;
